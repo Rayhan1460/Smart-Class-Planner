@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Welcome Hero Section -->
+<div class="welcome-hero-card">
+  <div class="welcome-hero-content">
+    <span class="welcome-hero-tag"><i class="fa-solid fa-sparkles"></i> Welcome back,</span>
+    <h2 class="welcome-hero-name" id="welcome-name">Student 👋</h2>
+    <p class="welcome-hero-subtitle" id="sub-welcome">Daffodil International University · Computing and Information System (3rd Year)</p>
+    <div class="welcome-hero-motto">
+      <i class="fa-solid fa-star"></i>
+      <span>“Let’s make today productive and one step closer to your goals.”</span>
+    </div>
+  </div>
+</div>
+
+<!-- Stats Summary Grid -->
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="stat-icon icon-blue">
+      <i class="fa-solid fa-clock"></i>
+    </div>
+    <div class="stat-details">
+      <h3 id="stat-today-count">0</h3>
+      <p>Today's Classes</p>
+    </div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-icon icon-purple">
+      <i class="fa-solid fa-calendar-check"></i>
+    </div>
+    <div class="stat-details">
+      <h3 id="stat-tomorrow-count">0</h3>
+      <p>Tomorrow's Classes</p>
+    </div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-icon icon-amber">
+      <i class="fa-solid fa-bell"></i>
+    </div>
+    <div class="stat-details">
+      <h3 id="stat-events-count">0</h3>
+      <p>Upcoming Events</p>
+    </div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-icon icon-emerald">
+      <i class="fa-solid fa-forward"></i>
+    </div>
+    <div class="stat-details">
+      <h3 style="font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 150px;" id="stat-next-class">None</h3>
+      <p>Next Class</p>
+    </div>
+  </div>
+</div>
+
+<!-- Dynamic Reminder Banner -->
+<div class="reminder-banner" id="reminder-container">
+  <div class="reminder-content">
+    <div class="reminder-icon">
+      <i class="fa-solid fa-bullhorn"></i>
+    </div>
+    <div class="reminder-text">
+      <h3 id="reminder-title">Daily Schedule Reminder</h3>
+      <p id="reminder-message">Loading reminder...</p>
+    </div>
+  </div>
+</div>
+
+<!-- Main Dashboard Layout -->
+<div class="dashboard-grid">
+  <!-- Left Column: Today & Tomorrow Schedule -->
+  <div class="dashboard-left">
+    <!-- Today's Classes Section -->
+    <div class="section-block">
+      <div class="section-header">
+        <h3><i class="fa-solid fa-calendar-day" style="color: var(--primary);"></i> Today's Classes</h3>
+        <span class="badge" style="background-color: var(--primary-light); color: var(--primary); padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 700;" id="today-day-label">Today</span>
+      </div>
+      <div class="class-list" id="today-classes-list">
+        <div class="empty-state">
+          <i class="fa-solid fa-spinner fa-spin"></i>
+          <p>Loading today's classes...</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tomorrow's Classes Section -->
+    <div class="section-block">
+      <div class="section-header">
+        <h3><i class="fa-solid fa-calendar-week" style="color: var(--secondary);"></i> Tomorrow's Classes</h3>
+        <span style="font-size: 13px; color: var(--text-muted); font-weight: 600;" id="tomorrow-date-label">Tomorrow</span>
+      </div>
+      <div class="class-list" id="tomorrow-classes-list">
+        <div class="empty-state">
+          <i class="fa-solid fa-spinner fa-spin"></i>
+          <p>Loading tomorrow's classes...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Column: Upcoming Events & Quick Date Lookup -->
+  <div class="dashboard-right">
+    <!-- Quick Date Search Card -->
+    <div class="section-block">
+      <div class="section-header">
+        <h3><i class="fa-solid fa-magnifying-glass" style="color: var(--accent);"></i> Quick Date Search</h3>
+      </div>
+      <form id="quick-date-form" style="display: flex; flex-direction: column; gap: 12px;">
+        <div class="form-group" style="margin-bottom: 0;">
+          <label for="quick-date-picker">Select Date</label>
+          <input type="date" id="quick-date-picker" class="form-control" required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="justify-content: center;">
+          <i class="fa-solid fa-search"></i> Check Schedule
+        </button>
+      </form>
+    </div>
+
+    <!-- Upcoming Events Section -->
+    <div class="section-block">
+      <div class="section-header">
+        <h3><i class="fa-solid fa-bookmark" style="color: var(--quiz-color);"></i> Upcoming Events</h3>
+        <a href="/events" style="font-size: 13px; color: var(--primary); font-weight: 700; text-decoration: none;">View All</a>
+      </div>
+      <div class="event-list" id="dashboard-events-list">
+        <div class="empty-state">
+          <i class="fa-solid fa-spinner fa-spin"></i>
+          <p>Loading upcoming events...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

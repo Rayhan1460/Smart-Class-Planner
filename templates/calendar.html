@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Date Selection Bar -->
+<div class="toolbar" style="align-items: center;">
+  <div style="display: flex; align-items: center; gap: 16px;">
+    <label for="calendar-date-input" style="font-weight: 700; font-size: 15px; color: var(--text-main);">
+      <i class="fa-solid fa-calendar-day" style="color: var(--primary);"></i> Select Target Date:
+    </label>
+    <input type="date" id="calendar-date-input" class="form-control" style="font-size: 15px; font-weight: 700;">
+  </div>
+
+  <div style="display: flex; gap: 8px;">
+    <button class="btn btn-secondary" id="btn-select-today">Today</button>
+    <button class="btn btn-secondary" id="btn-select-tomorrow">Tomorrow</button>
+  </div>
+</div>
+
+<!-- Header Banner for Selected Date -->
+<div class="section-block" style="background: linear-gradient(135deg, var(--primary-light), #f3e8ff); border: 1px solid rgba(79, 70, 229, 0.2);">
+  <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
+    <div>
+      <span style="font-size: 12px; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Schedule Overview</span>
+      <h2 id="calendar-selected-formatted-date" style="font-size: 24px; font-weight: 800; color: var(--text-main); margin-top: 2px;">Loading...</h2>
+    </div>
+    <div style="display: flex; gap: 12px;">
+      <span id="calendar-class-badge" class="badge" style="background-color: var(--primary); color: white; padding: 6px 14px; border-radius: 20px; font-weight: 700; font-size: 13px;">0 Classes</span>
+      <span id="calendar-event-badge" class="badge" style="background-color: var(--secondary); color: white; padding: 6px 14px; border-radius: 20px; font-weight: 700; font-size: 13px;">0 Events</span>
+    </div>
+  </div>
+</div>
+
+<!-- Combined Schedule Grid -->
+<div class="dashboard-grid">
+  <!-- Classes on Selected Date -->
+  <div class="dashboard-left">
+    <div class="section-block">
+      <div class="section-header">
+        <h3><i class="fa-solid fa-graduation-cap" style="color: var(--primary);"></i> Classes Scheduled</h3>
+      </div>
+      <div class="class-list" id="calendar-classes-list">
+        <div class="empty-state">
+          <i class="fa-solid fa-spinner fa-spin"></i>
+          <p>Loading schedule...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Events on Selected Date -->
+  <div class="dashboard-right">
+    <div class="section-block">
+      <div class="section-header">
+        <h3><i class="fa-solid fa-bookmark" style="color: var(--secondary);"></i> Events & Quizzes</h3>
+      </div>
+      <div class="event-list" id="calendar-events-list">
+        <div class="empty-state">
+          <i class="fa-solid fa-spinner fa-spin"></i>
+          <p>Loading events...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/calendar.js') }}"></script>
+{% endblock %}

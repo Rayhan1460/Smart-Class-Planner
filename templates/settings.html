@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="section-block" style="max-width: 700px; margin: 0 auto;">
+  <div class="section-header">
+    <h3><i class="fa-solid fa-id-card" style="color: var(--primary);"></i> Student Profile & Preferences</h3>
+  </div>
+
+  <form id="settings-form">
+    <div class="form-grid" style="grid-template-columns: 1fr 1fr;">
+      <div class="form-group full-width">
+        <label for="setting_student_name">Full Name *</label>
+        <input type="text" id="setting_student_name" class="form-control" placeholder="e.g. Alex Morgan" required>
+      </div>
+
+      <div class="form-group full-width">
+        <label for="setting_university_name">University / Institute *</label>
+        <input type="text" id="setting_university_name" class="form-control" placeholder="e.g. State Tech University" required>
+      </div>
+
+      <div class="form-group">
+        <label for="setting_department">Department *</label>
+        <input type="text" id="setting_department" class="form-control" placeholder="e.g. Computer Science & Engineering" required>
+      </div>
+
+      <div class="form-group">
+        <label for="setting_batch">Batch</label>
+        <input type="text" id="setting_batch" class="form-control" placeholder="e.g. Batch 2024">
+      </div>
+
+      <div class="form-group">
+        <label for="setting_section">Section</label>
+        <input type="text" id="setting_section" class="form-control" placeholder="e.g. 20A">
+      </div>
+
+      <div class="form-group">
+        <label for="setting_semester">Semester / Year</label>
+        <input type="text" id="setting_semester" class="form-control" placeholder="e.g. 3rd Year">
+      </div>
+
+      <div class="form-group full-width">
+        <label style="font-size: 14px; font-weight: 700; color: var(--text-main); margin-bottom: 8px; display: block;">
+          <i class="fa-solid fa-umbrella-beach" style="color: var(--secondary);"></i> Weekly Off-Days (No Classes)
+        </label>
+        <div style="display: flex; flex-wrap: wrap; gap: 14px; background-color: var(--background); padding: 14px; border-radius: var(--border-radius-md); border: 1px solid var(--border-color);">
+          <label style="display: flex; align-items: center; gap: 6px; cursor: pointer; font-size: 13px; font-weight: 600;">
+            <input type="checkbox" class="off-day-checkbox" value="Sunday"> Sunday
+          </label>
+          <label style="display: flex; align-items: center; gap: 6px; cursor: pointer; font-size: 13px; font-weight: 600;">
+            <input type="checkbox" class="off-day-checkbox" value="Monday"> Monday
+          </label>
+          <label style="display: flex; align-items: center; gap: 6px; cursor: pointer; font-size: 13px; font-weight: 600;">
+            <input type="checkbox" class="off-day-checkbox" value="Tuesday"> Tuesday
+          </label>
+          <label style="display: flex; align-items: center; gap: 6px; cursor: pointer; font-size: 13px; font-weight: 600;">
+            <input type="checkbox" class="off-day-checkbox" value="Wednesday"> Wednesday
+          </label>
+          <label style="display: flex; align-items: center; gap: 6px; cursor: pointer; font-size: 13px; font-weight: 600;">
+            <input type="checkbox" class="off-day-checkbox" value="Thursday"> Thursday
+          </label>
+          <label style="display: flex; align-items: center; gap: 6px; cursor: pointer; font-size: 13px; font-weight: 600;">
+            <input type="checkbox" class="off-day-checkbox" value="Friday"> Friday
+          </label>
+          <label style="display: flex; align-items: center; gap: 6px; cursor: pointer; font-size: 13px; font-weight: 600;">
+            <input type="checkbox" class="off-day-checkbox" value="Saturday"> Saturday
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top: 24px; display: flex; justify-content: flex-end;">
+      <button type="submit" class="btn btn-primary" id="save-settings-btn">
+        <i class="fa-solid fa-floppy-disk"></i> Save Changes
+      </button>
+    </div>
+  </form>
+</div>
+
+<!-- Web Push Notifications Section -->
+<div class="section-block" style="max-width: 700px; margin: 24px auto 0 auto;">
+  <div class="section-header">
+    <h3><i class="fa-solid fa-bell" style="color: var(--primary);"></i> Web Push Notifications</h3>
+    <span id="notification-status-badge" class="badge" style="background-color: var(--border-color); color: var(--text-muted); padding: 4px 12px; border-radius: 12px; font-weight: 700; font-size: 13px;">Disabled</span>
+  </div>
+
+  <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 20px;">
+    Receive push notifications for tomorrow's classes (8:00 PM Asia/Dhaka), 30 minutes before each class, and upcoming quizzes & assignments.
+  </p>
+
+  <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+    <button type="button" class="btn btn-primary" id="btn-enable-notifications">
+      <i class="fa-solid fa-bell"></i> Enable Push Notifications
+    </button>
+    <button type="button" class="btn btn-secondary" id="btn-test-notification">
+      <i class="fa-solid fa-vial"></i> Send Test Notification
+    </button>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/settings.js') }}"></script>
+{% endblock %}

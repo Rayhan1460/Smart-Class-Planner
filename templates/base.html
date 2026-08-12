@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ page_title }} - ClassMate Student Planner</title>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-icon">
+          <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+        <div class="brand-info">
+          <h1>ClassMate</h1>
+          <p>Academic Planner</p>
+        </div>
+      </div>
+      
+      <nav class="sidebar-menu">
+        <a href="/" class="nav-item {% if request.path == '/' %}active{% endif %}">
+          <i class="fa-solid fa-chart-pie"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="/routine" class="nav-item {% if request.path == '/routine' %}active{% endif %}">
+          <i class="fa-solid fa-calendar-week"></i>
+          <span>Weekly Routine</span>
+        </a>
+        <a href="/calendar" class="nav-item {% if request.path == '/calendar' %}active{% endif %}">
+          <i class="fa-solid fa-calendar-day"></i>
+          <span>Date Search</span>
+        </a>
+        <a href="/events" class="nav-item {% if request.path == '/events' %}active{% endif %}">
+          <i class="fa-solid fa-bookmark"></i>
+          <span>Academic Events</span>
+        </a>
+        <a href="/settings" class="nav-item {% if request.path == '/settings' %}active{% endif %}">
+          <i class="fa-solid fa-gear"></i>
+          <span>Settings</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="student-card">
+          <div class="student-avatar" id="nav-avatar">AM</div>
+          <div class="student-info">
+            <h4 id="nav-student-name">Alex Morgan</h4>
+            <p id="nav-student-dept">Computer Science</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-wrapper">
+      <header class="top-bar">
+        <div style="display: flex; align-items: center; gap: 16px;">
+          <button class="mobile-toggle" id="mobile-toggle">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div class="page-title">
+            <h2>{{ page_title }}</h2>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <div class="current-date-badge">
+            <i class="fa-regular fa-calendar"></i>
+            <span id="header-date">Loading date...</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="content-area">
+        {% block content %}{% endblock %}
+      </main>
+
+      <footer class="app-footer">
+        <div class="footer-content">
+          <span>Made with <i class="fa-solid fa-heart footer-heart"></i> by <strong>RAYHAN PARVAZ</strong></span>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Shared App JS -->
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/notifications.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
